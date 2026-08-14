@@ -1,0 +1,603 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inicia sesión / Crea tu cuenta</title>
+  <link rel="stylesheet" href="./css/error.css">
+  <link rel="stylesheet" href="./css/exito.css">
+  <link rel="stylesheet" href="./css/advertencia.css">
+  <link rel="stylesheet" href="./css/normal.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    /* ===== Variables de tema ===== */
+    :root {
+      --bg-page: #f5f0e6;
+      --bg-card: #fff;
+      --bg-input: #fafafa;
+      --bg-social: #fff;
+      --bg-close-hover: rgba(0,0,0,0.04);
+      --text-primary: #333;
+      --text-secondary: #666;
+      --text-tertiary: #999;
+      --text-quaternary: #bbb;
+      --border-color: #e8e8e8;
+      --divider-bg: #eee;
+      --shadow-card: 0 24px 64px rgba(0,0,0,0.08);
+      --shadow-card-hover: 0 32px 80px rgba(0,0,0,0.12);
+      --shadow-social: 0 10px 28px rgba(0,0,0,0.08);
+      --shadow-submit: 0 14px 36px rgba(34,204,238,0.32);
+      --input-focus-glow: 0 0 0 4px rgba(34,204,238,0.10), 0 4px 12px rgba(34,204,238,0.08);
+      --input-hover-glow: 0 2px 8px rgba(34,204,238,0.06);
+      --shine-gradient: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+      --link-underline: #333;
+      --footer-link-underline: #666;
+      --toggle-bg: #fff;
+      --toggle-border: #e8e8e8;
+      --toggle-shadow: 0 4px 16px rgba(0,0,0,0.1);
+      --toggle-icon: #333;
+    }
+
+    body.dark {
+      --bg-page: #1a1a1a;
+      --bg-card: #242424;
+      --bg-input: #2a2a2a;
+      --bg-social: #2a2a2a;
+      --bg-close-hover: rgba(255,255,255,0.08);
+      --text-primary: #f0f0f0;
+      --text-secondary: #aaa;
+      --text-tertiary: #888;
+      --text-quaternary: #666;
+      --border-color: #3a3a3a;
+      --divider-bg: #3a3a3a;
+      --shadow-card: 0 24px 64px rgba(0,0,0,0.4);
+      --shadow-card-hover: 0 32px 80px rgba(0,0,0,0.5);
+      --shadow-social: 0 10px 28px rgba(0,0,0,0.3);
+      --shadow-submit: 0 14px 36px rgba(34,204,238,0.25);
+      --input-focus-glow: 0 0 0 4px rgba(34,204,238,0.15), 0 4px 12px rgba(34,204,238,0.1);
+      --input-hover-glow: 0 2px 8px rgba(34,204,238,0.08);
+      --shine-gradient: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+      --link-underline: #f0f0f0;
+      --footer-link-underline: #aaa;
+      --toggle-bg: #2a2a2a;
+      --toggle-border: #3a3a3a;
+      --toggle-shadow: 0 4px 16px rgba(0,0,0,0.4);
+      --toggle-icon: #f0f0f0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg-page);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      transition: background 0.5s ease;
+    }
+
+    /* ===== Card ===== */
+    .auth-card {
+      background: var(--bg-card);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 420px;
+      padding: 32px 36px 36px;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: visible;
+      animation: cardIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+      transition: box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+                  background 0.5s ease;
+    }
+    .auth-card:hover {
+      box-shadow: var(--shadow-card-hover);
+      transform: translateY(-2px);
+    }
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(30px) scale(0.96); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* ===== X de cerrar ===== */
+    .auth-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 36px;
+      height: 36px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-quaternary);
+      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 2;
+    }
+    .auth-close svg {
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .auth-close:hover {
+      background: var(--bg-close-hover);
+      color: var(--text-primary);
+      transform: scale(1.15);
+    }
+    .auth-close:hover svg {
+      transform: rotate(135deg) scale(0.9);
+    }
+    .auth-close:active {
+      transform: scale(0.95);
+      transition-duration: 0.1s;
+    }
+
+    /* ===== Tabs ===== */
+    .auth-tabs {
+      display: flex;
+      position: relative;
+      margin-bottom: 28px;
+    }
+    .auth-tab {
+      flex: 1;
+      text-align: center;
+      padding: 12px 0;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text-tertiary);
+      background: none;
+      border: none;
+      cursor: pointer;
+      position: relative;
+      letter-spacing: 0;
+      transition: color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+                  letter-spacing 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .auth-tab.active { color: #22ccee; }
+    .auth-tab:hover:not(.active) {
+      color: var(--text-secondary);
+      letter-spacing: 0.3px;
+    }
+    .tab-indicator {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 2.5px;
+      width: 50%;
+      background: #22ccee;
+      border-radius: 2px;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ===== Panels ===== */
+    .auth-panels { position: relative; }
+    .auth-panel {
+      display: none;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .auth-panel.active {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+      animation: panelReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes panelReveal {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== Social buttons ===== */
+    .social-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 11px 0;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      background: var(--bg-social);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+      cursor: pointer;
+      margin-bottom: 12px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+                  background 0.3s ease,
+                  border-color 0.3s ease,
+                  color 0.3s ease;
+    }
+    .social-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--shine-gradient);
+      transform: translateX(-100%);
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .social-btn:hover {
+      transform: translateY(-3px) scale(1.01);
+      box-shadow: var(--shadow-social);
+      background: var(--bg-input);
+      border-color: rgba(128,128,128,0.2);
+    }
+    .social-btn:hover::before {
+      transform: translateX(100%);
+    }
+    .social-btn:active {
+      transform: translateY(-1px) scale(0.99);
+      transition-duration: 0.1s;
+    }
+    .social-btn svg { width: 20px; height: 20px; flex-shrink: 0; }
+
+    /* ===== Divider ===== */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 22px 0;
+      color: var(--text-quaternary);
+      font-size: 13px;
+      transition: color 0.3s ease;
+    }
+    .auth-card:hover .divider { color: var(--text-tertiary); }
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--divider-bg);
+      transition: background 0.4s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .auth-card:hover .divider::before,
+    .auth-card:hover .divider::after {
+      transform: scaleX(1.02);
+    }
+
+    /* ===== Inputs ===== */
+    .auth-input {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      background: var(--bg-input);
+      font-size: 14px;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+      outline: none;
+      transition: border-color 0.35s ease,
+                  box-shadow 0.35s ease,
+                  transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  background 0.35s ease,
+                  color 0.35s ease;
+    }
+    .auth-input::placeholder {
+      color: var(--text-quaternary);
+      transition: color 0.3s ease;
+    }
+    .auth-input:hover {
+      border-color: rgba(34,204,238,0.4);
+      transform: translateY(-1px);
+      box-shadow: var(--input-hover-glow);
+    }
+    .auth-input:hover::placeholder { color: var(--text-tertiary); }
+    .auth-input:focus {
+      border-color: #22ccee;
+      box-shadow: var(--input-focus-glow);
+      transform: translateY(-2px);
+      background: var(--bg-card);
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    /* ===== Submit ===== */
+    .auth-submit {
+      width: 100%;
+      padding: 12px 0;
+      border: none;
+      border-radius: 999px;
+      background: #22ccee;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      margin-top: 4px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+                  filter 0.3s ease;
+    }
+    .auth-submit::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      background: rgba(255,255,255,0.2);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+                  height 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .auth-submit:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: var(--shadow-submit);
+      filter: brightness(1.05);
+    }
+    .auth-submit:hover::after {
+      width: 300px;
+      height: 300px;
+    }
+    .auth-submit:active {
+      transform: translateY(-1px) scale(0.98);
+      transition-duration: 0.1s;
+    }
+
+    /* ===== Links ===== */
+    .auth-link {
+      display: block;
+      text-align: center;
+      margin-top: 14px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      position: relative;
+      transition: color 0.35s ease;
+    }
+    .auth-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 50%;
+      width: 0;
+      height: 1.5px;
+      background: var(--link-underline);
+      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+                  left 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .auth-link:hover { color: var(--text-primary); }
+    .auth-link:hover::after {
+      width: 100%;
+      left: 0;
+    }
+
+    /* ===== Footer ===== */
+    .auth-footer {
+      text-align: center;
+      margin-top: 18px;
+      font-size: 11px;
+      color: var(--text-quaternary);
+      line-height: 1.5;
+      transition: color 0.3s ease;
+    }
+    .auth-card:hover .auth-footer { color: var(--text-tertiary); }
+    .auth-footer a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-weight: 500;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+    .auth-footer a::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--footer-link-underline);
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .auth-footer a:hover { color: var(--text-primary); }
+    .auth-footer a:hover::after { width: 100%; }
+
+    /* ===== Theme Toggle Button ===== */
+    .theme-toggle {
+      position: absolute;
+      bottom: -18px;
+      right: 24px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--toggle-border);
+      background: var(--toggle-bg);
+      color: var(--toggle-icon);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--toggle-shadow);
+      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 10;
+    }
+    .theme-toggle:hover {
+      transform: scale(1.12) rotate(15deg);
+      box-shadow: 0 6px 24px rgba(0,0,0,0.15);
+    }
+    .theme-toggle:active {
+      transform: scale(0.95);
+      transition-duration: 0.1s;
+    }
+    .theme-toggle svg {
+      width: 20px;
+      height: 20px;
+      position: absolute;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.3s ease;
+    }
+    .theme-toggle .icon-sun {
+      opacity: 0;
+      transform: rotate(-90deg) scale(0.5);
+    }
+    .theme-toggle .icon-moon {
+      opacity: 1;
+      transform: rotate(0) scale(1);
+    }
+    body.dark .theme-toggle .icon-sun {
+      opacity: 1;
+      transform: rotate(0) scale(1);
+    }
+    body.dark .theme-toggle .icon-moon {
+      opacity: 0;
+      transform: rotate(90deg) scale(0.5);
+    }
+
+    @media (max-width: 480px) {
+      .auth-card { padding: 24px 22px 28px; border-radius: 16px; }
+      .row-2 { grid-template-columns: 1fr; gap: 0; }
+      .theme-toggle { right: 16px; bottom: -16px; width: 40px; height: 40px; }
+    }
+  </style>
+</head>
+<base target="_blank">
+<body>
+
+  <div id="toastBox"></div>
+
+
+  <div class="auth-card">
+    <button class="auth-close" aria-label="Cerrar">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+
+    <div class="auth-tabs">
+      <button class="auth-tab active" data-tab="login">Inicia sesión</button>
+      <button class="auth-tab" data-tab="register">Crea tu cuenta</button>
+      <div class="tab-indicator" id="tabIndicator"></div>
+    </div>
+
+    <div class="auth-panels">
+      <!-- LOGIN -->
+      <div class="auth-panel active" id="panel-login">
+        <form id="loginForm">
+          <button type="button" class="social-btn">
+            <svg viewBox="0 0 24 24"><path fill="#1877F2" d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            Continuar con Facebook
+          </button>
+          <button type="button" class="social-btn">
+            <svg viewBox="0 0 24 24">
+              <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/>
+              <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+              <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+              <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+            </svg>
+            Continuar con Google
+          </button>
+          <button type="button" class="social-btn">
+            <svg viewBox="0 0 24 24"><path fill="currentColor" d="M17.05 20.28c-.98.95-2.05.88-3.08.4-1.09-.5-2.08-.48-3.24 0-1.44.62-2.2.44-3.06-.4C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.74 1.18 0 2.21-.93 3.81-.79 1.55.12 2.66.74 3.44 1.89-3.06 1.87-2.54 5.98.22 7.13-.57 1.5-1.31 2.99-2.55 4zm-5.85-15.1c.07-2.04 1.76-3.79 3.74-3.94.29 2.32-1.93 4.48-3.74 3.94z"/></svg>
+            Continuar con Apple
+          </button>
+
+          <div class="divider">o</div>
+
+          <input class="auth-input" type="text" name="loginIdentifier" placeholder="Correo electrónico o teléfono*" />
+          <input class="auth-input" type="password" name="loginPassword" placeholder="Contraseña*" />
+          <button type="submit" class="auth-submit">Ingresar</button>
+        </form>
+        <a href="#" class="auth-link">Olvidé mi contraseña</a>
+        <div class="auth-footer">
+          Al ingresar aceptas nuestras <a href="#">Políticas de privacidad</a>
+        </div>
+      </div>
+
+      <!-- REGISTER -->
+      <div class="auth-panel" id="panel-register">
+        <form id="registerForm">
+          <button type="button" class="social-btn">
+            <svg viewBox="0 0 24 24"><path fill="#1877F2" d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            Continuar con Facebook
+          </button>
+          <button type="button" class="social-btn">
+            <svg viewBox="0 0 24 24">
+              <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/>
+              <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+              <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+              <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+            </svg>
+            Continuar con Google
+          </button>
+          <button type="button" class="social-btn">
+            <svg viewBox="0 0 24 24"><path fill="currentColor" d="M17.05 20.28c-.98.95-2.05.88-3.08.4-1.09-.5-2.08-.48-3.24 0-1.44.62-2.2.44-3.06-.4C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.74 1.18 0 2.21-.93 3.81-.79 1.55.12 2.66.74 3.44 1.89-3.06 1.87-2.54 5.98.22 7.13-.57 1.5-1.31 2.99-2.55 4zm-5.85-15.1c.07-2.04 1.76-3.79 3.74-3.94.29 2.32-1.93 4.48-3.74 3.94z"/></svg>
+            Continuar con Apple
+          </button>
+
+          <div class="divider">o</div>
+
+          <div class="row-2">
+            <input class="auth-input" type="text" name="username" placeholder="Nombre*" />
+            <input class="auth-input" type="text" name="lastname" placeholder="Apellido*" />
+          </div>
+          <input class="auth-input" type="email" name="email" placeholder="Correo electrónico" />
+          <input class="auth-input" type="email" name="confirmEmail" placeholder="Confirmar correo electrónico" />
+          <input class="auth-input" type="tel" name="phoneNumber" placeholder="Teléfono" />
+          <input class="auth-input" type="password" name="password" placeholder="Contraseña*" />
+          <button type="submit" class="auth-submit">Crear Cuenta</button>
+        </form>
+        <div class="auth-footer">
+          Al ingresar aceptas nuestras <a href="#">Políticas de privacidad</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+    </button>
+  </div>
+
+  <script>
+    /* Tabs */
+    const tabs = document.querySelectorAll('.auth-tab');
+    const indicator = document.getElementById('tabIndicator');
+    const panels = document.querySelectorAll('.auth-panel');
+
+    function moveIndicator(tab) {
+      indicator.style.transform = tab.dataset.tab === 'register' ? 'translateX(100%)' : 'translateX(0)';
+    }
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        if (tab.classList.contains('active')) return;
+        tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        moveIndicator(tab);
+
+        const target = 'panel-' + tab.dataset.tab;
+        panels.forEach(p => {
+          if (p.id === target) {
+            p.classList.add('active');
+            p.style.animation = 'none';
+            p.offsetHeight;
+            p.style.animation = '';
+          } else {
+            p.classList.remove('active');
+          }
+        });
+      });
+    });
+
+    /* Theme Toggle */
+    const toggle = document.getElementById('themeToggle');
+    toggle.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+    });
+  </script>
+  <script src="../../backend/auth.js" type="module"></script>
+</body>
+</html>

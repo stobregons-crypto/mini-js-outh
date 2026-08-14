@@ -1,0 +1,1 @@
+//el puente entre los archivos del backend y el frontend de la aplicacion, este archivo se encargara de recibir las peticiones del frontend y enviarlas al backend para su procesamiento

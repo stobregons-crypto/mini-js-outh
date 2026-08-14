@@ -1,0 +1,36 @@
+:root {
+  --toast-error-bg: #fef2f2;
+  --toast-error-border: #ef4444;
+  --toast-error-text: #991b1b;
+  --toast-error-icon: #dc2626;
+  --toast-error-shadow: 0 12px 32px rgba(239, 68, 68, 0.18);
+  --toast-error-progress: #f87171;
+}
+
+body.dark .toast.toast--error {
+  --toast-error-bg: #450a0a;
+  --toast-error-border: #ef4444;
+  --toast-error-text: #fecaca;
+  --toast-error-icon: #fca5a5;
+  --toast-error-shadow: 0 12px 32px rgba(239, 68, 68, 0.25);
+  --toast-error-progress: #f87171;
+}
+
+.toast.toast--error {
+  background: var(--toast-error-bg);
+  border-left-color: var(--toast-error-border);
+  color: var(--toast-error-text);
+  box-shadow: var(--toast-error-shadow);
+}
+
+.toast.toast--error svg {
+  color: var(--toast-error-icon);
+}
+
+.toast.toast--error .toast__cerrar {
+  color: var(--toast-error-text);
+}
+
+.toast.toast--error .toast__barra {
+  background: var(--toast-error-progress);
+}

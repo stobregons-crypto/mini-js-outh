@@ -1,0 +1,36 @@
+:root {
+  --toast-warning-bg: #fffbeb;
+  --toast-warning-border: #f59e0b;
+  --toast-warning-text: #92400e;
+  --toast-warning-icon: #d97706;
+  --toast-warning-shadow: 0 12px 32px rgba(245, 158, 11, 0.18);
+  --toast-warning-progress: #fbbf24;
+}
+
+body.dark .toast.toast--warning {
+  --toast-warning-bg: #451a03;
+  --toast-warning-border: #f59e0b;
+  --toast-warning-text: #fde68a;
+  --toast-warning-icon: #fcd34d;
+  --toast-warning-shadow: 0 12px 32px rgba(245, 158, 11, 0.25);
+  --toast-warning-progress: #fbbf24;
+}
+
+.toast.toast--warning {
+  background: var(--toast-warning-bg);
+  border-left-color: var(--toast-warning-border);
+  color: var(--toast-warning-text);
+  box-shadow: var(--toast-warning-shadow);
+}
+
+.toast.toast--warning svg {
+  color: var(--toast-warning-icon);
+}
+
+.toast.toast--warning .toast__cerrar {
+  color: var(--toast-warning-text);
+}
+
+.toast.toast--warning .toast__barra {
+  background: var(--toast-warning-progress);
+}

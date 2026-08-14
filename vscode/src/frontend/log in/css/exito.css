@@ -1,0 +1,36 @@
+:root {
+  --toast-success-bg: #ecfdf5;
+  --toast-success-border: #10b981;
+  --toast-success-text: #065f46;
+  --toast-success-icon: #059669;
+  --toast-success-shadow: 0 12px 32px rgba(16, 185, 129, 0.18);
+  --toast-success-progress: #34d399;
+}
+
+body.dark .toast.toast--success {
+  --toast-success-bg: #064e3b;
+  --toast-success-border: #10b981;
+  --toast-success-text: #d1fae5;
+  --toast-success-icon: #6ee7b7;
+  --toast-success-shadow: 0 12px 32px rgba(16, 185, 129, 0.25);
+  --toast-success-progress: #34d399;
+}
+
+.toast.toast--success {
+  background: var(--toast-success-bg);
+  border-left-color: var(--toast-success-border);
+  color: var(--toast-success-text);
+  box-shadow: var(--toast-success-shadow);
+}
+
+.toast.toast--success svg {
+  color: var(--toast-success-icon);
+}
+
+.toast.toast--success .toast__cerrar {
+  color: var(--toast-success-text);
+}
+
+.toast.toast--success .toast__barra {
+  background: var(--toast-success-progress);
+}
